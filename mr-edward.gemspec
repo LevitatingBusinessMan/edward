@@ -3,7 +3,7 @@ require_relative "src/edward"
 Gem::Specification.new do |s|
   s.name        = "mr-edward"
   s.version     = Edward::VERSION
-  s.summary     = "Statis site generator"
+  s.summary     = "Static site generator"
   s.authors     = ["Rein Fernhout"]
   s.homepage    = "https://github.com/LevitatingBusinessMan/edward"
   s.license     = "MIT"
