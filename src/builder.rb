@@ -5,13 +5,13 @@ require "tilt"
 module Edward
   # Builds a website
   class Builder
-
     attr_reader :target, :pages
 
     def initialize
       @target = "_site"
       @ignored = ignore_files
-      Tilt::AsciidoctorTemplate.include(AsciiDoctorUnsafeByDefault) rescue nil
+      begin Tilt::AsciidoctorTemplate.include(AsciiDoctorUnsafeByDefault);
+      rescue LoadError; end
       load("./_setup.rb") if File.exist? "_setup.rb"
     end
 

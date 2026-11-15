@@ -3,7 +3,7 @@ module Edward
     def initialize
       @builder = Builder.new
     end
-    
+
     def main
       case ARGV.first
       when "serve" then serve
@@ -15,7 +15,7 @@ module Edward
     def build
       @builder.start
     end
-    
+
     def serve
       require "webrick"
       port = ARGV[1] ? ARGV[1].to_i : 3000
@@ -26,7 +26,7 @@ module Edward
       puts "visit edward at http://127.0.0.1:#{@server.config[:Port]}"
       @server.start
     end
-    
+
     def listen
       require "listen"
       Listen.to('.', ignore: /_site/) { |modified, added, removed|
