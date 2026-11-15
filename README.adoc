@@ -73,33 +73,6 @@ body {
 }
 ----
 
-== Standalone asciidoc
-You can create standalone asciidoc pages (without a layout) using the `standalone` option.
-
-[,adoc]
-----
----
-# index.html.adoc
-options:
-  standalone: true
----
-:linkcss:
-:stylesdir: css
-
-= My Website
-----
-
-[source]
-----
----
-# css/asciidoctor.css.erb
----
-<%=
-  require "asciidoctor"
-  Asciidoctor::Stylesheets.instance.primary_stylesheet_data
-%>
-----
-
 == Front Matter
 
 The https://yaml.org/[YAML] front matter has the be placed at the start of the file and surrounded by 2 lines containing 3 dashes (`---`).

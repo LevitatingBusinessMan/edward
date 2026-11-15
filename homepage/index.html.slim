@@ -8,3 +8,11 @@ h1.center Edward Static Site Generator
 image.center src="assets/Jekyll-mansfield.jpg" width="200px" alt="Photo by Henry Van der Weyde (1838-1924; London, England), Public domain, via Wikimedia Commons"
 
 == include "README.adoc"
+
+hr
+p The page you've just read is Edward's README.adoc written in AsciiDoc and rendered with a Slim template using Edward.
+  You can view the self-embedding source here:
+
+details
+  summary Page source
+  == Pygments.highlight(File.read(@page.path), lexer: "slim", options: {classprefix: 'tok-'})

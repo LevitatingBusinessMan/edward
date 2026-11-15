@@ -11,12 +11,41 @@ navbar_title: tips
 [.center]
 = Tips for Edward
 
+== Standalone asciidoc
+You can create standalone asciidoc pages (without a layout) using the `standalone` option.
+
+[,adoc]
+----
+---
+# index.html.adoc
+options:
+  standalone: true
+---
+:linkcss:
+:stylesdir: css
+
+= My Website
+----
+
+You can use Erb to generate the stylesheet for AsciiDoc.
+
+[source,erb]
+----
+---
+# css/asciidoctor.css.erb
+---
+<%=
+  require "asciidoctor"
+  Asciidoctor::Stylesheets.instance.primary_stylesheet_data
+%>
+----
+
 == File modification date in AsciiDoc
 In standalone mode AsciiDoc will create a footer with the current time.
 Because Edward recreates the file during each build, the timestamp is updated each time.
 You may use ERB to set the doctitle to the files modification date instead.
 
-[,adoc]
+[,erb]
 ----
 :docdatetime: <%= File.mtime(@page.path) %>
 ----
@@ -58,7 +87,7 @@ Tilt.register_pipeline("adoc.erb")
 
 == Use _vendor during deployment
 
-When deploying you may want to use `_vendor` for vendoring dependencies.
+When deploying you may want to use `\_vendor` for vendoring dependencies.
 The `_` prefix will cause edward to ignore the directory.
 
 [,shell]
