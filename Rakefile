@@ -2,8 +2,8 @@
 desc "Commit src/version.rb and set git tag"
 task :release, [:version] do |t, args|
   File.write(p("src/version.rb"), p(<<~EOF
-    # generated with rake release[#{args[:version]}]
     module Edward
+      # generated with rake release[#{args[:version]}]
       VERSION = \"#{args[:version]}\"
     end
     EOF
