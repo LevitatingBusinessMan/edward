@@ -7,13 +7,15 @@
 
 = Edward, a simple robust static site generator for Ruby
 
-Edward is inspired by Jekyll.footnote:[Edward Hyde is the name of Dr Jekyll's alter ego] However, Edward uses Tilt for templating instead of Liquid. The freedom provided by Tilt as well as Edwards simplicity create a very powerful environment.
+Edward is a static site generator inspired by Jekyllfootnote:[Edward Hyde is the name of Dr Jekyll's alter ego] and others.
 
-At its core Edward only does one thing, given a website it will convert certain template files (called "pages") to a different format (typically .html). It has a concept of layouts and include partials, but nothing else. Other functionality may be implemented by hand.
+Edward uses https://github.com/jeremyevans/tilt[Tilt] to access a vast collection of templating engines as opposed to the standard of choosing one. This together with Edward's simplicity results in a very hackable SSG.
+
+At its core Edward only does one thing, given a directory it will convert template files, referred to as pages, to a different format (often .html). It has a concept of layouts and partials, but nothing else. Other functionality may be implemented by hand.
 
 Ruby has some very powerful templating engines like Slim, Haml, Erb and AsciiDoc. This project tries to leverage these tools as much as possible.
 
-WARNING: Edward is still unstable and being actively worked on
+WARNING: Edward is still unstable and being actively worked on.
 
 == Getting started
 
@@ -50,7 +52,7 @@ layout: default.slim
 title: <%= @page[:post, :title] %>
 tags: [post]
 ---
-  h1#title = @page[:post. :title]
+  h1#title = @page[:post, :title]
   span#date = @page[:post, :date]
   .post_content == yield
 ----
@@ -63,19 +65,19 @@ You may place partials in `_include/`.
 ----
 /* _include/style.css.str */
 #{
-  if local[:red_text]
+  if locals[:red_text]
     '* {color: red}'
   end
 }
 
 body {
-  background-color: #{local[:background_color]};
+  background-color: #{locals[:background_color]};
 }
 ----
 
 == Front Matter
 
-The https://yaml.org/[YAML] front matter has the be placed at the start of the file and surrounded by 2 lines containing 3 dashes (`---`).
+The https://yaml.org/[YAML] front matter has to be placed at the start of the file and surrounded by 2 lines containing 3 dashes (`---`).
 The following attributes are understood by Edward:
 
 * `layout`: Use a layout found in `_layouts/`. This attribute is not shared between files. See also <<layouts>>.
