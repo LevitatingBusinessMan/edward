@@ -1,4 +1,4 @@
-# generated with rake release[0.8.0]
+# generated with rake release[0.8.1]
 module Edward
-  VERSION = "0.8.0"
+  VERSION = "0.8.1"
 end
