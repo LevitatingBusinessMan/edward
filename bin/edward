@@ -1,6 +1,4 @@
 #!/usr/bin/env ruby
 
-$:.unshift "#{__dir__}/../src"
-
-require 'edward'
+require_relative "../src/edward"
 Edward::CLI.new.main
